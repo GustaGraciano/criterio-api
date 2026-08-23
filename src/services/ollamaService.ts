@@ -2,6 +2,7 @@ import { Ollama } from "ollama";
 import fs from "fs";
 import path from "path";
 import "dotenv/config";
+import type { CriterioDTO } from "../dtos/criterioDTO.js";
 
 const ollama = new Ollama({
   host: "https://ollama.com",
@@ -15,13 +16,22 @@ const sTemplate = fs.readFileSync(
   "utf-8"
 );
 
-export const gerarResposta = async (dados: any) => {
+export const gerarResposta = async (dados: CriterioDTO) => {
+  const prefixoPorTipo = {
+    bug: "cha",
+    sugestao: "sug",
+    migracao: "mig",
+  } as const;
+
   const sPrompt = `
 ${sTemplate}
 
 Dados:
 CHA: ${dados.cha}
 Descrição: ${dados.descricao}
+Tipo: ${dados.tipo}
+Prefixo do chamado: ${prefixoPorTipo[dados.tipo]}
+${dados.ambiente ? `Ambiente: ${dados.ambiente}` : ""}
 Atualizações: ${dados.atualizacoes}
 Link: ${dados.link}
 Pasta: ${dados.pasta}

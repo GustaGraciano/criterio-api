@@ -10,12 +10,15 @@ Este documento define o padrão utilizado neste chat para criação de critério
 Template para o criterio de aceite
 -----------------------------------------------
 cha: XXXXXXX - Descricao do problema
-⏳ Chamado do suporte, tipo problema.
+⏳ Chamado do suporte, tipo: bug, sugestão ou migração.
 🔄 Atualizações: xxx.exe
-📎 Arquivos: [numero do chamado](link)
+📎 Arquivos: [arquivos](link)
 
 🛠️ Solução:
 Descrição da solução implementada
+
+🌐 Ambiente:
+Descrição do ambiente envolvido (quando informado)
 
 ✅ Validações:
 Validações que o QA deve realizar
@@ -25,7 +28,7 @@ Mapa de testes para o QA:
 
 Passo a passo detalhado
 
-🔗 [suporte](link)
+🔗 [suporte](https://app.pdvnet.com.br/app/Chamado/XXXXXXX)
 📁 [pasta com arquivos](link)
 ```
 
@@ -37,7 +40,25 @@ Passo a passo detalhado
 
 * Sempre utilizar o formato de link:
 
-  * `[numero do chamado](link)`
+  * `[arquivos](link)`
+
+### 🔗 Suporte
+
+* Sempre montar o link do chamado usando o número do CHA:
+
+  * `https://app.pdvnet.com.br/app/Chamado/{numero-do-cha}`
+* Exemplo para o CHA `1234567`:
+
+  * `[suporte](https://app.pdvnet.com.br/app/Chamado/1234567)`
+
+### 🏷️ Prefixo do chamado
+
+* Sempre usar o prefixo antes do número do chamado e seguido de dois-pontos.
+* Utilizar o prefixo conforme o tipo informado:
+
+  * Bug: `cha: 1234567 - Descrição do problema`
+  * Sugestão: `sug: 1234567 - Descrição do problema`
+  * Migração: `mig: 1234567 - Descrição do problema`
 
 ### 🔗 Links finais
 
@@ -51,6 +72,12 @@ Passo a passo detalhado
 
 * Deve ser clara e objetiva
 * Explicar **causa + correção aplicada**
+
+### 🌐 Ambiente
+
+* Incluir esta seção após **Solução** e antes de **Validações**
+* Utilizar somente as informações recebidas no campo Ambiente
+* Omitir a seção quando o campo Ambiente não for informado
 
 ### ✅ Validações
 
@@ -88,6 +115,7 @@ Passo a passo detalhado
 | Seção        | Emoji |
 | ------------ | ----- |
 | Chamado      | ⏳     |
+| Ambiente     | 🌐     |
 | Atualizações | 🔄    |
 | Arquivos     | 📎    |
 | Solução      | 🛠️   |
