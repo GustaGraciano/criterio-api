@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { gerarResposta } from "../services/ollamaService.js";
+import { gerarResposta } from "../services/geminiService.js";
 import type { CriterioDTO } from "../dtos/criterioDTO.js";
 
 export const chat = async (req: Request, res: Response) => { 
@@ -16,11 +16,13 @@ export const chat = async (req: Request, res: Response) => {
 
     return res.json({ resposta: sResposta });
 
-  } catch (erro) {
-    console.error(erro);
+  } catch (erro: any) {
+    const detalhes = erro?.response?.data || erro?.message || erro;
+    console.error("Erro detalhado:", detalhes);
 
     return res.status(500).json({
-      erro: "Erro ao gerar resposta"
+      erro: "Erro ao gerar resposta",
+      detalhes
     });
   }
 };
